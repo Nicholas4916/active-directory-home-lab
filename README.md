@@ -16,6 +16,20 @@ Designed and implemented a simulated enterprise Active Directory environment usi
 - TCP/IP Networking
 
 ## Network Architecture
+```mermaid
+flowchart TD
+    subgraph LAB["Oracle VirtualBox - Active Directory Lab"]
+        DC["DC01 - Domain Controller<br/>Windows Server 2025<br/>192.168.50.10<br/>AD DS, DNS, GPO, SMB"]
+
+        DC --> IT["IT OU<br/>2 Employees"]
+        DC --> HR["HR OU<br/>2 Employees"]
+        DC --> FIN["Finance OU<br/>2 Employees"]
+
+        DC --- NET["AD-Lab Internal Network<br/>192.168.50.0/24"]
+
+        NET --- WS["WS01 - Workstation<br/>Windows 11 Enterprise<br/>192.168.50.20<br/>DNS: 192.168.50.10"]
+    end
+```
 
 | Device | Operating System | IP Address | Role |
 |---|---|---|---|
